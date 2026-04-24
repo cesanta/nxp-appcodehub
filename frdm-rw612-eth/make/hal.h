@@ -139,25 +139,6 @@ static inline void hal_gpio_toggle(uint16_t pin) {
   hal_gpio_read(pin) ? hal_gpio_write(pin, false) : hal_gpio_write(pin, true);
 }
 
-#if defined(__ZEPHYR__)
-#undef MG_HAL_DISABLE_SYSTEM_INIT
-#define MG_HAL_DISABLE_SYSTEM_INIT 1
-#undef MG_HAL_DISABLE_NEWLIB
-#define MG_HAL_DISABLE_NEWLIB 1
-#undef MG_HAL_DISABLE_CLOCK
-#define MG_HAL_DISABLE_CLOCK 1
-#undef MG_HAL_DISABLE_RANDOM
-#define MG_HAL_DISABLE_RANDOM 1
-#undef MG_HAL_DISABLE_MILLIS
-#define MG_HAL_DISABLE_MILLIS 1
-#undef MG_HAL_DISABLE_UART
-#define MG_HAL_DISABLE_UART 1
-#undef MG_HAL_DISABLE_ETHERNET
-#define MG_HAL_DISABLE_ETHERNET 1
-#undef MG_HAL_SYSTICK
-#define MG_HAL_SYSTICK MG_HAL_SYSTICK_NONE
-#endif
-
 static inline void hal_uart_init(USART_Type *uart, unsigned long baud) {
   if (uart == USART0) {
     IO_MUX_SetPinMux(IO_MUX_FC0_USART_DATA);
@@ -341,13 +322,6 @@ static inline void hal_clock_init(void) {
   SystemCoreClock = SYS_FREQUENCY;         // Update SystemCoreClock global var
   SysTick_Config(SystemCoreClock / 1000);  // Sys tick every 1ms
 }
-
-#if defined(__MCUXPRESSO)
-#undef MG_HAL_DISABLE_SYSTEM_INIT
-#define MG_HAL_DISABLE_SYSTEM_INIT 1
-#undef MG_HAL_SBRK_NONE
-#define MG_HAL_SBRK_NONE 1
-#endif
 
 static inline void hal_system_init(void) {
   SCB->CPACR |=
