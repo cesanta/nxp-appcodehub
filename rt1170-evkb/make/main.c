@@ -1,0 +1,57 @@
+// Copyright (c) 2026 Cesanta Software Limited
+// All rights reserved
+
+#include "hal.h"
+#include "mongoose_glue.h"
+
+#define DEBUG_UART LPUART1
+#define LED1 PIN('3', 3)
+#define LED2 LED1
+#define LED3 LED1
+
+// Redirect stdout debug output to UART
+int _write(int fd, char *ptr, int len) {
+  if (fd == 1 || fd == 2) hal_uart_write_buf(DEBUG_UART, ptr, (size_t) len);
+  return len;
+}
+
+static void blink_task(void) {
+  static uint64_t blink_timer = 0;
+  if (hal_timer_expired(&blink_timer, 500, hal_get_tick())) {
+    hal_gpio_toggle(LED1);
+  }
+}
+
+uint64_t mg_millis(void) {
+  return hal_get_tick();
+}
+
+void my_get_leds(struct leds *data) {
+  data->led1 = hal_gpio_read(LED1);
+  data->led2 = hal_gpio_read(LED2);
+  data->led3 = hal_gpio_read(LED3);
+}
+void my_set_leds(struct leds *data) {
+  hal_gpio_write(LED1, data->led1);
+  hal_gpio_write(LED2, data->led2);
+  hal_gpio_write(LED3, data->led3);
+}
+
+int main(void) {
+  hal_clock_init();
+  hal_gpio_output(LED1);
+  hal_gpio_output(LED2);
+  hal_gpio_output(LED3);
+  hal_uart_init(DEBUG_UART, 115200);
+
+  hal_ethernet_init();
+  mongoose_init();
+  mongoose_set_http_handlers("leds", my_get_leds, my_set_leds);
+
+  for (;;) {
+    mongoose_poll();
+    blink_task();
+  }
+
+  return 0;
+}
