@@ -348,7 +348,7 @@ static inline void hal_clock_init(void) {
     spin(1);  // wait for new config
   RTWDOG4->CS &= ~RTWDOG_CS_EN_MASK;
   RTWDOG4->TOVAL = 0xFFFF;
-  while (RTWDOG4->CS & RTWDOG4->CS) spin(1);  // wait for lock
+  while (RTWDOG4->CS & RTWDOG_CS_ULK_MASK) spin(1);  // wait for lock
   while ((RTWDOG4->CS & RTWDOG_CS_RCS_MASK) == 0)
     spin(1);  // wait for new config
   ANADIG_OSC->OSC_24M_CTRL |=
