@@ -33,12 +33,19 @@ Update the hardware initialization routine. Open `hardware_init.c` and replace
 `BOARD_InitHardware()` with the following code:
 
 ```c
+#include "peripherals.h"
 void BOARD_InitHardware(void)
 {
     SYSMPU->CESR &= ~SYSMPU_CESR_VLD(1); // disable MPU
     BOARD_InitBootPins();
     BOARD_InitBootClocks();
     BOARD_InitDebugConsole();
+    BOARD_InitBootPeripherals();
+
+    CLOCK_EnableClock(kCLOCK_Enet);
+    GPIO_PinWrite(BOARD_INITPINS_MII_RMII_PHY_RST_GPIO, BOARD_INITPINS_MII_RMII_PHY_RST_PIN, 0U);
+    SDK_DelayAtLeastUs(100000, CLOCK_GetFreq(kCLOCK_CoreSysClk));
+    GPIO_PinWrite(BOARD_INITPINS_MII_RMII_PHY_RST_GPIO, BOARD_INITPINS_MII_RMII_PHY_RST_PIN, 1U);
 }
 ```
 
@@ -97,20 +104,12 @@ ${MONGOOSE_SOURCES}
 
 Make sure to remove any old references to the files deleted or moved earlier.
 
-Copy the Hardware Abstraction Layer file used to initialize the Ethernet and PHY
-pins to the root of the project directory:
-
-```text
-https://mongoose.ws/wizard/#/output?board=mcxe247&ide=VSCode&rtos=baremetal&file=hal.h
-```
-
 Open the main source file. It might not necessarily be named `main.c`.
 
 At the top of the file, add:
 
 ```c
 #include <mongoose_glue.h>
-#include "hal.h"
 ```
 
 Update `SysTick_Handler()`:
@@ -134,7 +133,11 @@ uint64_t mg_millis(void) {  // Return number of milliseconds since boot
 
 int _write(int fd, char *ptr, int len) {
   (void) fd, (void) ptr, (void) len;
-  if (fd == 1) hal_uart_write_buf(UART_DEBUG, ptr, (size_t) len);
+  if (fd == 1) {
+    for (int i = 0; i < len; i++) {
+      DbgConsole_Putchar(ptr[i]);
+    }
+  }
   return -1;
 }
 
@@ -161,7 +164,6 @@ int main(void)
 
     /* Set systick reload value to generate 1ms interrupt */
     SysTick_Config(SystemCoreClock / 1000U);
-    hal_ethernet_init();
 
     // This function blocks forever. Call it at the end of main(), or in a
     // separate RTOS task. Give that task 8k stack space.

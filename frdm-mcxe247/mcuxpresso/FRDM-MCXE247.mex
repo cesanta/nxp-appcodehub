@@ -71,13 +71,6 @@
                   </dependency>
                </dependencies>
                <pins>
-                  <pin peripheral="ENET" signal="RMII_CRS_DV" pin_num="56" pin_signal="PTC17/FTM1_FLT3/CAN2_TX/LPI2C1_SCLS/MII_RMII_RX_DV/QSPI_B_IO6/ADC0_SE15"/>
-                  <pin peripheral="ENET" signal="RMII_MDC" pin_num="40" pin_signal="PTB5/FTM0_CH5/LPSPI0_PCS1/LPSPI0_PCS0/CLKOUT/TRGMUX_IN0/MII_RMII_MDC"/>
-                  <pin peripheral="ENET" signal="RMII_MDIO" pin_num="41" pin_signal="PTB4/FTM0_CH4/LPSPI0_SOUT/MII_RMII_MDIO/TRGMUX_IN1/QSPI_B_IO0"/>
-                  <pin peripheral="ENET" signal="RMII_RXD0" pin_num="53" pin_signal="PTC0/FTM0_CH0/LPSPI2_SIN/MII_RMII_RXD1/MII_RMII_RXD0/FTM1_CH6/QSPI_B_RWDS/ADC0_SE8"/>
-                  <pin peripheral="ENET" signal="RMII_RXD1" pin_num="52" pin_signal="PTC1/FTM0_CH1/LPSPI2_SOUT/MII_RMII_RXD1/MII_RMII_RXD0/FTM1_CH7/QSPI_B_SCK/ADC0_SE9"/>
-                  <pin peripheral="ENET" signal="RMII_RXER" pin_num="57" pin_signal="PTC16/FTM1_FLT2/CAN2_RX/LPI2C1_SDAS/MII_RMII_RX_ER/QSPI_B_IO7/ADC0_SE14"/>
-                  <pin peripheral="ENET" signal="RMII_TXD0" pin_num="43" pin_signal="PTC2/FTM0_CH2/CAN0_RX/LPUART0_RX/MII_RMII_TXD0/ETM_TRACE_CLKOUT/QSPI_A_IO3/ADC0_SE10/CMP0_IN5"/>
                   <pin peripheral="ENET" signal="RMII_TXD1" pin_num="44" pin_signal="PTD7/LPUART2_TX/FTM2_FLT3/MII_RMII_TXD1/ETM_TRACE_D0/QSPI_A_IO1/CMP0_IN6"/>
                   <pin peripheral="ENET" signal="RMII_TXEN" pin_num="47" pin_signal="PTD12/FTM2_CH2/LPI2C1_HREQ/ETM_TRACE_D1/MII_RMII_TX_EN/LPUART2_RTS/QSPI_A_IO2"/>
                   <pin peripheral="GPIOC" signal="GPIO, 12" pin_num="71" pin_signal="PTC12/FTM3_CH6/FTM2_CH6/LPUART2_CTS">
@@ -95,6 +88,19 @@
                         <pin_feature name="direction" value="OUTPUT"/>
                      </pin_features>
                   </pin>
+                  <pin peripheral="GPIOC" signal="GPIO, 3" pin_num="42" pin_signal="PTC3/FTM0_CH3/CAN0_TX/LPUART0_TX/MII_TX_ER/QSPI_A_CS/QSPI_B_IO3/ADC0_SE11/CMP0_IN4">
+                     <pin_features>
+                        <pin_feature name="direction" value="OUTPUT"/>
+                        <pin_feature name="gpio_init_state" value="true"/>
+                     </pin_features>
+                  </pin>
+                  <pin peripheral="ENET" signal="RMII_RXD1" pin_num="53" pin_signal="PTC0/FTM0_CH0/LPSPI2_SIN/MII_RMII_RXD1/MII_RMII_RXD0/FTM1_CH6/QSPI_B_RWDS/ADC0_SE8"/>
+                  <pin peripheral="ENET" signal="RMII_CRS_DV" pin_num="56" pin_signal="PTC17/FTM1_FLT3/CAN2_TX/LPI2C1_SCLS/MII_RMII_RX_DV/QSPI_B_IO6/ADC0_SE15"/>
+                  <pin peripheral="ENET" signal="RMII_MDC" pin_num="39" pin_signal="PTE8/FTM0_CH6/MII_RMII_MDC/CMP0_IN3"/>
+                  <pin peripheral="ENET" signal="RMII_MDIO" pin_num="41" pin_signal="PTB4/FTM0_CH4/LPSPI0_SOUT/MII_RMII_MDIO/TRGMUX_IN1/QSPI_B_IO0"/>
+                  <pin peripheral="ENET" signal="RMII_RXD0" pin_num="52" pin_signal="PTC1/FTM0_CH1/LPSPI2_SOUT/MII_RMII_RXD1/MII_RMII_RXD0/FTM1_CH7/QSPI_B_SCK/ADC0_SE9"/>
+                  <pin peripheral="ENET" signal="RMII_TXD0" pin_num="43" pin_signal="PTC2/FTM0_CH2/CAN0_RX/LPUART0_RX/MII_RMII_TXD0/ETM_TRACE_CLKOUT/QSPI_A_IO3/ADC0_SE10/CMP0_IN5"/>
+                  <pin peripheral="ENET" signal="MII_TXCLK" pin_num="48" pin_signal="PTD11/FTM2_CH1/FTM2_QD_PHA/ETM_TRACE_D2/MII_RMII_TX_CLK/LPUART2_CTS/QSPI_A_IO0"/>
                </pins>
             </function>
             <function name="BOARD_InitDEBUG_UARTPins">
@@ -451,8 +457,9 @@
                   <clock_output id="LPO1K_CLK.outFreq" value="1 kHz" locked="false" accuracy=""/>
                   <clock_output id="LPO_CLK.outFreq" value="128 kHz" locked="false" accuracy=""/>
                   <clock_output id="LPO_clock.outFreq" value="128 kHz" locked="false" accuracy=""/>
-                  <clock_output id="PCC.PCC_ENET_CLK.outFreq" value="48 MHz" locked="false" accuracy=""/>
+                  <clock_output id="PCC.PCC_ENET_CLK.outFreq" value="80 MHz" locked="false" accuracy=""/>
                   <clock_output id="PCC.PCC_LPUART2_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
+                  <clock_output id="PLLDIV1_CLK.outFreq" value="80 MHz" locked="false" accuracy=""/>
                   <clock_output id="Prediv_system_clock.outFreq" value="160 MHz" locked="false" accuracy=""/>
                   <clock_output id="SIRC_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
                   <clock_output id="SOSCDIV2_CLK.outFreq" value="8 MHz" locked="false" accuracy=""/>
@@ -462,7 +469,7 @@
                </clock_outputs>
                <clock_settings>
                   <setting id="SCGMode" value="SPLL" locked="false"/>
-                  <setting id="PCC.PCC_ENET_SEL.sel" value="SCG.FIRCDIV1_CLK" locked="false"/>
+                  <setting id="PCC.PCC_ENET_SEL.sel" value="SCG.PLLDIV1_CLK" locked="false"/>
                   <setting id="PCC.PCC_LPUART2_SEL.sel" value="SCG.SOSCDIV2_CLK" locked="false"/>
                   <setting id="SCG.DIVBUS.scale" value="2" locked="true"/>
                   <setting id="SCG.DIVCORE.scale" value="2" locked="false"/>
@@ -471,6 +478,7 @@
                   <setting id="SCG.FIRCDIV2.scale" value="1" locked="true"/>
                   <setting id="SCG.SCSSEL.sel" value="SCG.SPLL_DIV2_CLK" locked="false"/>
                   <setting id="SCG.SOSCDIV2.scale" value="1" locked="true"/>
+                  <setting id="SCG.SPLLDIV1.scale" value="2" locked="true"/>
                   <setting id="SCG.SPLL_mul.scale" value="40" locked="false"/>
                   <setting id="SCG_SOSCCFG_OSC_MODE_CFG" value="ModeOscLowPower" locked="false"/>
                   <setting id="SCG_SOSCCSR_SOSCEN_CFG" value="Enabled" locked="false"/>
@@ -503,8 +511,21 @@
                <instances>
                   <instance name="NVIC" uuid="113bb080-c828-469e-842d-25994bba06c7" type="nvic" type_id="nvic" mode="general" peripheral="NVIC" enabled="true" comment="" custom_name_enabled="false" editing_lock="false">
                      <config_set name="nvic">
-                        <array name="interrupt_table"/>
-                        <array name="interrupts"/>
+                        <array name="interrupt_table">
+                           <struct name="0"/>
+                        </array>
+                        <array name="interrupts">
+                           <struct name="0">
+                              <setting name="channelId" value="int_0"/>
+                              <struct name="interrupt_t">
+                                 <setting name="IRQn" value="ENET_Receive_IRQn"/>
+                                 <setting name="enable_interrrupt" value="enabled"/>
+                                 <setting name="enable_priority" value="false"/>
+                                 <setting name="priority" value="0"/>
+                                 <setting name="enable_custom_name" value="false"/>
+                              </struct>
+                           </struct>
+                        </array>
                      </config_set>
                   </instance>
                   <instance name="SYSMPU" uuid="099ac3bb-ff2d-48ed-a913-857020d54d1c" type="mpu_utility" type_id="mpu_utility" mode="SYSMPU" peripheral="SYSMPU" enabled="false" comment="" custom_name_enabled="false" editing_lock="false">
