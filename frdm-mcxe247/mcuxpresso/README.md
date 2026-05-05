@@ -1,0 +1,177 @@
+# Mongoose NXP MCUXpresso/CMake integration
+
+## Generating a CMake-based MCUXpresso VSCode project
+
+Open the MCUXpresso VSCode extension and create an empty project by clicking
+"New Project Wizard". Select the board, specify the project name and destination
+folder, then click "Create Project".
+
+Copy the `.mex` file to the project folder. Open it with MCUXpresso Config Tools,
+then click "Generate Code". This will create a `board` directory with the
+generated hardware initialization code.
+
+From the project root folder, delete the following files created by default:
+
+```text
+clock_config.c
+clock_config.h
+pin_mux.c
+pin_mux.h
+peripherals.c
+peripherals.h
+```
+
+Move the following files to the project root folder:
+
+```text
+hardware_init.c
+board.c
+board.h
+```
+
+Update the hardware initialization routine. Open `hardware_init.c` and replace
+`BOARD_InitHardware()` with the following code:
+
+```c
+void BOARD_InitHardware(void)
+{
+    SYSMPU->CESR &= ~SYSMPU_CESR_VLD(1); // disable MPU
+    BOARD_InitBootPins();
+    BOARD_InitBootClocks();
+    BOARD_InitDebugConsole();
+}
+```
+
+Create a folder called `mongoose` and link all Mongoose source files to the ones
+found in the desktop root directory.
+
+Additionally, create `mongoose/mongoose_config.h` with the following contents:
+
+```c
+#pragma once
+#define MG_ARCH MG_ARCH_ARMGCC
+
+#define MG_ENABLE_TCPIP 1
+#define MG_ENABLE_DRIVER_MCXE 1
+#define MG_ENABLE_CUSTOM_MILLIS 1
+
+#define MG_DRIVER_MDC_CR 15  // RMII MDC clock divider
+#define MG_TCPIP_PHY_ADDR 0  // PHY address
+```
+
+Update the `CMakeLists.txt` file found in the `armgcc/` folder.
+
+Add the following lines to include the newly created directories and set the stack
+and heap sizes:
+
+```cmake
+file(GLOB MONGOOSE_SOURCES "${ProjDirPath}/../mongoose/*.c")
+
+target_include_directories(${MCUX_SDK_PROJECT_NAME} PRIVATE
+    ${ProjDirPath}/../mongoose
+    ${ProjDirPath}/../board
+)
+
+target_link_options(${MCUX_SDK_PROJECT_NAME} PRIVATE
+    -Wl,--defsym=__stack_size__=0x2000
+    -Wl,--defsym=__heap_size__=0x1A000
+)
+```
+
+Next, update the `add_executable(${MCUX_SDK_PROJECT_NAME}` section to correctly
+reflect the new paths for the files found in the `board/` folder and to add the
+Mongoose source files:
+
+```cmake
+"${ProjDirPath}/../board/board.h"
+"${ProjDirPath}/../board/board.c"
+"${ProjDirPath}/../board/clock_config.h"
+"${ProjDirPath}/../board/clock_config.c"
+"${ProjDirPath}/../board/pin_mux.c"
+"${ProjDirPath}/../board/pin_mux.h"
+"${ProjDirPath}/../board/peripherals.h"
+"${ProjDirPath}/../board/peripherals.c"
+"${ProjDirPath}/../board/hardware_init.c"
+${MONGOOSE_SOURCES}
+```
+
+Make sure to remove any old references to the files deleted or moved earlier.
+
+Copy the Hardware Abstraction Layer file used to initialize the Ethernet and PHY
+pins to the root of the project directory:
+
+```text
+https://mongoose.ws/wizard/#/output?board=mcxe247&ide=VSCode&rtos=baremetal&file=hal.h
+```
+
+Open the main source file. It might not necessarily be named `main.c`.
+
+At the top of the file, add:
+
+```c
+#include <mongoose_glue.h>
+#include "hal.h"
+```
+
+Update `SysTick_Handler()`:
+
+```c
+void SysTick_Handler(void)
+{
+    g_systickCounter++;
+}
+```
+
+Before the `main()` function, add:
+
+```c
+uint64_t mg_millis(void) {  // Return number of milliseconds since boot
+  // handle architectures with non-atomic 64-bit access, see #3041
+  uint64_t ticks = g_systickCounter;            // first read
+  if (ticks == g_systickCounter) return ticks;  // second read, same value => OK
+  return g_systickCounter;                      // changed while reading, read again
+}
+
+int _write(int fd, char *ptr, int len) {
+  (void) fd, (void) ptr, (void) len;
+  if (fd == 1) hal_uart_write_buf(UART_DEBUG, ptr, (size_t) len);
+  return -1;
+}
+
+void my_get_leds(struct leds *data) {
+  data->led1 = GPIO_PinRead(BOARD_LED_BLUE_GPIO, BOARD_LED_BLUE_GPIO_PIN) == LOGIC_LED_ON;
+  data->led2 = GPIO_PinRead(BOARD_LED_RED_GPIO, BOARD_LED_RED_GPIO_PIN) == LOGIC_LED_ON;
+  data->led3 = GPIO_PinRead(BOARD_LED_GREEN_GPIO, BOARD_LED_GREEN_GPIO_PIN) == LOGIC_LED_ON;
+}
+
+void my_set_leds(struct leds *data) {
+  GPIO_PinWrite(BOARD_LED_BLUE_GPIO, BOARD_LED_BLUE_GPIO_PIN, data->led1 ? LOGIC_LED_ON : LOGIC_LED_OFF);
+  GPIO_PinWrite(BOARD_LED_RED_GPIO, BOARD_LED_RED_GPIO_PIN, data->led2 ? LOGIC_LED_ON : LOGIC_LED_OFF);
+  GPIO_PinWrite(BOARD_LED_GREEN_GPIO, BOARD_LED_GREEN_GPIO_PIN, data->led3 ? LOGIC_LED_ON : LOGIC_LED_OFF);
+}
+```
+
+Replace the `main()` function with the following:
+
+```c
+int main(void)
+{
+    /* Board pin init */
+    BOARD_InitHardware();
+
+    /* Set systick reload value to generate 1ms interrupt */
+    SysTick_Config(SystemCoreClock / 1000U);
+    hal_ethernet_init();
+
+    // This function blocks forever. Call it at the end of main(), or in a
+    // separate RTOS task. Give that task 8k stack space.
+    MG_INFO(("Mongoose initialized"));
+    mongoose_init();
+    mongoose_set_http_handlers("leds", my_get_leds, my_set_leds);
+    for (;;) {
+        mongoose_poll();
+    }
+}
+```
+
+Build the firmware. See the [top level README](../../README.md) on how to test it.

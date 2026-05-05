@@ -11,6 +11,7 @@ systems:
 ```text
 BOARD-NAME/
           make/       <--- GCC + make: minimal, CMSIS headers + Mongoose only
+          mcuxpresso/      <--- MCUXpresso VSCode CMake environment, using NXP SDK
 ```
 
 All projects implement the same core functionality: a professional Web UI
@@ -35,6 +36,13 @@ To build and run,
 7. To test firmware updates, make a change to the firmware and rebuild it,  
    then click the firmware update button on the Firmware Update page  
    and select the generated `firmware.bin` file  
+
+## NXP MCUXpresso VSCode environment
+
+1. To build the VSCode project, open the MCUXpresso extension, go to the `Projects` section and click the `Build Project` button next to the project.
+2. To flash the project, click the `Debug` button next to the `Build Project` button.
+3. Start a serial console in a separate window
+4. Check the serial log for the board's IP address and open it in a browser
 
 
 ## Customising for production
