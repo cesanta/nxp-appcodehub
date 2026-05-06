@@ -109,7 +109,8 @@ Open the main source file. It might not necessarily be named `main.c`.
 At the top of the file, add:
 
 ```c
-#include <mongoose_glue.h>
+#include "fsl_debug_console.h"
+#include "mongoose_glue.h"
 ```
 
 Update `SysTick_Handler()`:
