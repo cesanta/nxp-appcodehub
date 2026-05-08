@@ -159,4 +159,6 @@ int main(void)
 }
 ```
 
+In the VSCode sidebar, in the `MCUXpresso for VSCode` extension, go to `Build Configurations` and make sure the `flash_debug` configuration is selected.
+
 Build the firmware. See the [top level README](../../README.md) on how to test it.
