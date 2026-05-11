@@ -1,8 +1,8 @@
 # Mongoose NXP MCUXpresso/CMake integration
 
-## Generating a CMake-based MCUXpresso VSCode project
+## Generating a MCUXpresso IDE / CMake-based MCUXpresso VSCode project
 
-Open the MCUXpresso VSCode extension and create an empty project by clicking
+Open the MCUXpresso IDE / VSCode extension and create an empty project by clicking
 "New Project Wizard". Select the board, specify the project name and destination
 folder, then click "Create Project".
 
@@ -20,6 +20,8 @@ pin_mux.h
 ```
 
 And replace them with the files from the `board` directory generated earlier.
+
+### Update hardware initialization routine
 
 Update the hardware initialization routine. Open `hardware_init.c` and replace
 `BOARD_InitHardware()` with the following code:
@@ -68,7 +70,9 @@ Additionally, create `mongoose/mongoose_config.h` with the following contents:
 #define MG_TCPIP_PHY_ADDR 2
 ```
 
-Update the `CMakeLists.txt` file found in the root directory.
+### Add Mongoose source files, include paths, stack size, and heap size
+
+If you are using VSCode, update the `CMakeLists.txt` file found in the root directory.
 
 Add the following lines to include the newly created directories and set the stack
 and heap sizes:
@@ -96,6 +100,31 @@ target_compile_definitions(${MCUX_SDK_PROJECT_NAME} PRIVATE
     SKIP_SYSCLK_INIT
 )
 ```
+
+If you are using MCUXpresso IDE, add the `mongoose/` folder and source files to the project manually.
+
+Right-click the project and select **New > Folder**, then create a folder named `mongoose`.
+Copy the Mongoose source files, such as `mongoose.c` and `mongoose.h`, into this folder.
+
+Next, add the required include paths:
+
+1. Right-click the project and select **Properties**.
+2. Go to **C/C++ Build > Settings**.
+3. Open **MCU C Compiler > Includes**.
+4. Add the path to `mongoose` folder.
+
+Then update the stack and heap sizes:
+
+1. In the same **Properties** window, go to **C/C++ Build > Settings**.
+2. Open **MCU Linker > Miscellaneous**.
+3. Add the following linker options:
+
+```text
+-Wl,--defsym=__stack_size__=0x2000
+-Wl,--defsym=__heap_size__=0x10000
+```
+
+### Inject Mongoose in the main file
 
 Open the main source file containing the `main()` function.
 

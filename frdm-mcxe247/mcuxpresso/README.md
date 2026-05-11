@@ -1,8 +1,8 @@
 # Mongoose NXP MCUXpresso/CMake integration
 
-## Generating a CMake-based MCUXpresso VSCode project
+## Generating a MCUXpresso IDE / CMake-based MCUXpresso VSCode project
 
-Open the MCUXpresso VSCode extension and create an empty project by clicking
+Open the MCUXpresso IDE / VSCode extension and create an empty project by clicking
 "New Project Wizard". Select the board, specify the project name and destination
 folder, then click "Create Project".
 
@@ -10,7 +10,7 @@ Copy the `.mex` file to the project folder. Open it with MCUXpresso Config Tools
 then click "Generate Code". This will create a `board` directory with the
 generated hardware initialization code.
 
-From the project root folder, delete the following files created by default:
+From the project root folder, locate following files created by default:
 
 ```text
 clock_config.c
@@ -21,13 +21,9 @@ peripherals.c
 peripherals.h
 ```
 
-Move the following files to the project root folder:
+And replace them with the files generated in `board` folder.
 
-```text
-hardware_init.c
-board.c
-board.h
-```
+### Update hardware initialization routine
 
 Update the hardware initialization routine. Open `hardware_init.c` and replace
 `BOARD_InitHardware()` with the following code:
@@ -66,7 +62,9 @@ Additionally, create `mongoose/mongoose_config.h` with the following contents:
 #define MG_TCPIP_PHY_ADDR 0  // PHY address
 ```
 
-Update the `CMakeLists.txt` file found in the `armgcc/` folder.
+### Add Mongoose source files, include paths, stack size, and heap size
+
+If you are using VSCode, update the `CMakeLists.txt` file found in the `armgcc/` folder.
 
 Add the following lines to include the newly created directories and set the stack
 and heap sizes:
@@ -85,24 +83,37 @@ target_link_options(${MCUX_SDK_PROJECT_NAME} PRIVATE
 )
 ```
 
-Next, update the `add_executable(${MCUX_SDK_PROJECT_NAME}` section to correctly
-reflect the new paths for the files found in the `board/` folder and to add the
-Mongoose source files:
+Next, add this line to the `add_executable(${MCUX_SDK_PROJECT_NAME}` section to include the
+Mongoose source files.
 
 ```cmake
-"${ProjDirPath}/../board/board.h"
-"${ProjDirPath}/../board/board.c"
-"${ProjDirPath}/../board/clock_config.h"
-"${ProjDirPath}/../board/clock_config.c"
-"${ProjDirPath}/../board/pin_mux.c"
-"${ProjDirPath}/../board/pin_mux.h"
-"${ProjDirPath}/../board/peripherals.h"
-"${ProjDirPath}/../board/peripherals.c"
-"${ProjDirPath}/../board/hardware_init.c"
 ${MONGOOSE_SOURCES}
 ```
 
-Make sure to remove any old references to the files deleted or moved earlier.
+If you are using MCUXpresso IDE, add the `mongoose/` folder and source files to the project manually.
+
+Right-click the project and select **New > Folder**, then create a folder named `mongoose`.
+Copy the Mongoose source files, such as `mongoose.c` and `mongoose.h`, into this folder.
+
+Next, add the required include paths:
+
+1. Right-click the project and select **Properties**.
+2. Go to **C/C++ Build > Settings**.
+3. Open **MCU C Compiler > Includes**.
+4. Add the path to `mongoose` folder.
+
+Then update the stack and heap sizes:
+
+1. In the same **Properties** window, go to **C/C++ Build > Settings**.
+2. Open **MCU Linker > Miscellaneous**.
+3. Add the following linker options:
+
+```text
+-Wl,--defsym=__stack_size__=0x2000
+-Wl,--defsym=__heap_size__=0x1A000
+```
+
+### Inject Mongoose in the main file
 
 Open the main source file. It might not necessarily be named `main.c`.
 
