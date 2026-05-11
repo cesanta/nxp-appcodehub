@@ -11,7 +11,7 @@ systems:
 ```text
 BOARD-NAME/
           make/       <--- GCC + make: minimal, CMSIS headers + Mongoose only
-          mcuxpresso/      <--- MCUXpresso VSCode CMake environment, using NXP SDK
+          mcuxpresso/      <--- MCUXpresso IDE or VSCode CMake environment, using NXP SDK
 ```
 
 All projects implement the same core functionality: a professional Web UI
@@ -43,6 +43,13 @@ To build and run,
 2. To flash the project, click the `Debug` button next to the `Build Project` button.
 3. Start a serial console in a separate window
 4. Check the serial log for the board's IP address and open it in a browser
+
+## NXP MCUXpresso IDE environment
+
+1. To build the MCUXpresso IDE project, right-click the project in the **Project Explorer** and select **Build Project**.
+2. To flash and debug the project, click the **Debug** button in the toolbar.
+3. Start a serial console in a separate window.
+4. Check the serial log for the board's IP address and open it in a browser.
 
 
 ## Customising for production
