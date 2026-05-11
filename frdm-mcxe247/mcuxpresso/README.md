@@ -162,13 +162,13 @@ int main(void)
 {
     /* Board pin init */
     BOARD_InitHardware();
+    MG_INFO(("HAL initialised, starting firmware..."));
 
     /* Set systick reload value to generate 1ms interrupt */
     SysTick_Config(SystemCoreClock / 1000U);
 
     // This function blocks forever. Call it at the end of main(), or in a
     // separate RTOS task. Give that task 8k stack space.
-    MG_INFO(("Mongoose initialized"));
     mongoose_init();
     mongoose_set_http_handlers("leds", my_get_leds, my_set_leds);
     for (;;) {
