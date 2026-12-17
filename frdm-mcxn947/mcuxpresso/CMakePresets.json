@@ -1,0 +1,62 @@
+{
+    "version":  7,
+    "cmakeMinimumRequired":  {
+                                 "major":  3,
+                                 "minor":  27
+                             },
+    "configurePresets":  [
+                             {
+                                 "name":  "debug",
+                                 "displayName":  "debug",
+                                 "generator":  "Ninja",
+                                 "binaryDir":  "${sourceDir}/${presetName}",
+                                 "toolchainFile":  "$env{SdkRootDirPath}/mcuxsdk/cmake/toolchain/armgcc.cmake",
+                                 "cacheVariables":  {
+                                                        "CMAKE_BUILD_TYPE":  "debug",
+                                                        "SdkRootDirPath":  "$env{SdkRootDirPath}/mcuxsdk",
+                                                        "CONFIG_TOOLCHAIN":  "armgcc",
+                                                        "CMAKE_RUNTIME_OUTPUT_DIRECTORY":  "${sourceDir}/${presetName}",
+                                                        "CMAKE_LIBRARY_OUTPUT_DIRECTORY":  "${sourceDir}/${presetName}",
+                                                        "CMAKE_ARCHIVE_OUTPUT_DIRECTORY":  "${sourceDir}/${presetName}",
+                                                        "WEST":  "TRUE",
+                                                        "board":  "frdmmcxn947",
+                                                        "core_id":  "cm33_core0"
+                                                    },
+                                 "inherits":  "debug-env"
+                             },
+                             {
+                                 "name":  "release",
+                                 "displayName":  "release",
+                                 "generator":  "Ninja",
+                                 "binaryDir":  "${sourceDir}/${presetName}",
+                                 "toolchainFile":  "$env{SdkRootDirPath}/mcuxsdk/cmake/toolchain/armgcc.cmake",
+                                 "cacheVariables":  {
+                                                        "CMAKE_BUILD_TYPE":  "release",
+                                                        "SdkRootDirPath":  "$env{SdkRootDirPath}/mcuxsdk",
+                                                        "CONFIG_TOOLCHAIN":  "armgcc",
+                                                        "CMAKE_RUNTIME_OUTPUT_DIRECTORY":  "${sourceDir}/${presetName}",
+                                                        "CMAKE_LIBRARY_OUTPUT_DIRECTORY":  "${sourceDir}/${presetName}",
+                                                        "CMAKE_ARCHIVE_OUTPUT_DIRECTORY":  "${sourceDir}/${presetName}",
+                                                        "WEST":  "TRUE",
+                                                        "board":  "frdmmcxn947",
+                                                        "core_id":  "cm33_core0"
+                                                    },
+                                 "inherits":  "release-env"
+                             }
+                         ],
+    "buildPresets":  [
+                         {
+                             "name":  "debug",
+                             "displayName":  "debug",
+                             "configurePreset":  "debug"
+                         },
+                         {
+                             "name":  "release",
+                             "displayName":  "release",
+                             "configurePreset":  "release"
+                         }
+                     ],
+    "include":  [
+                    "mcux_include.json"
+                ]
+}

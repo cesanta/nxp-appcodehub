@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ksdk:examples xmlns:ksdk="http://nxp.com/ksdk/2.0/ksdk_manifest_v3.0.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://nxp.com/ksdk/2.0/ksdk_manifest_v3.0.xsd manifest.xsd">
+  <externalDefinitions>
+    <definition extID="core0_MCXE247"/>
+    <definition extID="platform.drivers.clock.MCXE247"/>
+    <definition extID="CMSIS_Include_core_cm.MCXE247"/>
+    <definition extID="device.MCXE247_CMSIS.MCXE247"/>
+    <definition extID="device.MCXE247_system.MCXE247"/>
+    <definition extID="device.MCXE247_startup.MCXE247"/>
+    <definition extID="platform.drivers.common.MCXE247"/>
+    <definition extID="platform.drivers.gpio.MCXE247"/>
+    <definition extID="platform.drivers.lpuart.MCXE247"/>
+    <definition extID="platform.drivers.port.MCXE247"/>
+    <definition extID="platform.drivers.smc.MCXE247"/>
+    <definition extID="platform.utilities.assert_lite.MCXE247"/>
+    <definition extID="platform.utilities.misc_utilities.MCXE247"/>
+    <definition extID="utility.str.MCXE247"/>
+    <definition extID="utility.debug_console_lite.MCXE247"/>
+    <definition extID="component.lpuart_adapter.MCXE247"/>
+    <definition extID="iar"/>
+    <definition extID="mdk"/>
+    <definition extID="armgcc"/>
+    <definition extID="mcuxpresso"/>
+    <definition extID="com.nxp.mcuxpresso"/>
+    <definition extID="com.crt.advproject.config.exe.debug"/>
+    <definition extID="com.crt.advproject.config.exe.release"/>
+  </externalDefinitions>
+  <example id="frdmmcxe247_mongoose_dashboard" name="mongoose_dashboard" device_core="core0_MCXE247" dependency="platform.drivers.clock.MCXE247 CMSIS_Include_core_cm.MCXE247 device.MCXE247_CMSIS.MCXE247 device.MCXE247_system.MCXE247 device.MCXE247_startup.MCXE247 platform.drivers.common.MCXE247 platform.drivers.gpio.MCXE247 platform.drivers.lpuart.MCXE247 platform.drivers.port.MCXE247 platform.drivers.smc.MCXE247 platform.utilities.assert_lite.MCXE247 platform.utilities.misc_utilities.MCXE247 utility.str.MCXE247 utility.debug_console_lite.MCXE247 component.lpuart_adapter.MCXE247" category="demo_apps">
+    <projects>
+      <project type="com.crt.advproject.projecttype.exe" nature="org.eclipse.cdt.core.cnature"/>
+    </projects>
+    <memory>
+      <memoryBlock id="PROGRAM_FLASH_frdmmcxe247" name="PROGRAM_FLASH" addr="00000000" size="00180000" type="Flash" access="RO"/>
+      <memoryBlock id="DATA_FLASH_frdmmcxe247" name="DATA_FLASH" addr="10000000" size="00080000" type="Flash" access="RW"/>
+      <memoryBlock id="SRAM_LOWER_frdmmcxe247" name="SRAM_LOWER" addr="1FFE0000" size="00020000" type="RAM" access="RW"/>
+      <memoryBlock id="SRAM_UPPER_frdmmcxe247" name="SRAM_UPPER" addr="20000000" size="0001F000" type="RAM" access="RW"/>
+    </memory>
+    <toolchainSettings>
+      <toolchainSetting id_refs="com.nxp.mcuxpresso">
+        <option id="gnu.c.compiler.option.preprocessor.def.symbols" type="stringList">
+          <value>MCUXPRESSO_SDK</value>
+          <value>CPU_MCXE247</value>
+          <value>FRDM_MCXE247</value>
+          <value>FREEDOM</value>
+          <value>SDK_DEBUGCONSOLE=1</value>
+          <value>MCUX_META_BUILD</value>
+          <value>CPU_MCXE247VLQ</value>
+          <value>MCXE247_SERIES</value>
+        </option>
+        <option id="com.crt.advproject.gas.fpu" type="enum">
+          <value>com.crt.advproject.gas.fpu.fpv4.hard</value>
+        </option>
+        <option id="com.crt.advproject.gcc.fpu" type="enum">
+          <value>com.crt.advproject.gcc.fpu.fpv4.hard</value>
+        </option>
+        <option id="gnu.c.compiler.option.optimization.flags" type="string">
+          <value>-fno-common</value>
+        </option>
+        <option id="com.crt.advproject.c.misc.dialect" type="enum">
+          <value>com.crt.advproject.misc.dialect.gnu99</value>
+        </option>
+        <option id="gnu.c.compiler.option.misc.other" type="string">
+          <value>-c -ffunction-sections -fdata-sections -fno-builtin</value>
+        </option>
+        <option id="gnu.c.compiler.option.warnings.allwarn" type="boolean">
+          <value>false</value>
+        </option>
+        <option id="gnu.c.compiler.option.warnings.toerrors" type="boolean">
+          <value>false</value>
+        </option>
+        <option id="com.crt.advproject.link.fpu" type="enum">
+          <value>com.crt.advproject.link.fpu.fpv4.hard</value>
+        </option>
+        <option id="gnu.c.link.option.nostdlibs" type="boolean">
+          <value>true</value>
+        </option>
+        <option id="com.crt.advproject.link.memory.sections" type="stringList">
+          <value>isd=*(NonCacheable.init);region=RAM2;type=.data</value>
+          <value>isd=*(NonCacheable);region=RAM2;type=.bss</value>
+        </option>
+        <option id="gnu.c.link.option.other" type="stringList">
+          <value>-no-warn-rwx-segments</value>
+          <value>-Wl,--defsym=__stack_size__=0x2000</value>
+          <value>-Wl,--defsym=__heap_size__=0x1A000</value>
+        </option>
+        <option id="gnu.c.link.option.group" type="boolean">
+          <value>true</value>
+        </option>
+      </toolchainSetting>
+    </toolchainSettings>
+    <debug_configurations>
+      <debug_configuration id_refs="com.crt.advproject.config.exe.debug com.crt.advproject.config.exe.release">
+        <drivers>
+          <driver id_refs="PROGRAM_FLASH_frdmmcxe247">
+            <driverBinary path="../../../../devices/MCXE247/mcuxpresso" project_relative_path="binary" type="binary">
+              <files mask="FTFC_4K_MCXE24x.cfx"/>
+            </driverBinary>
+          </driver>
+          <driver id_refs="DATA_FLASH_frdmmcxe247">
+            <driverBinary path="../../../../devices/MCXE247/mcuxpresso" project_relative_path="binary" type="binary">
+              <files mask="FTFC_4K_D_MCXE24x.cfx"/>
+            </driverBinary>
+          </driver>
+        </drivers>
+      </debug_configuration>
+    </debug_configurations>
+    <include_paths>
+      <include_path path="." project_relative_path="board" type="c_include"/>
+      <include_path path="." project_relative_path="source" type="c_include"/>
+      <include_path path="mongoose" project_relative_path="mongoose" type="c_include"/>
+      <include_path path="." project_relative_path="source" type="asm_include"/>
+    </include_paths>
+    <source path="iar" project_relative_path="./" type="workspace" toolchain="iar">
+      <files mask="mongoose_dashboard.ewd"/>
+      <files mask="mongoose_dashboard.ewp"/>
+      <files mask="mongoose_dashboard.eww"/>
+    </source>
+    <source path="mdk" project_relative_path="./" type="workspace" toolchain="mdk">
+      <files mask="mongoose_dashboard.uvprojx"/>
+      <files mask="mongoose_dashboard.uvoptx"/>
+      <files mask="mongoose_dashboard.uvmpw"/>
+    </source>
+    <source path="armgcc" project_relative_path="./" type="workspace" toolchain="armgcc">
+      <files mask="CMakeLists.txt"/>
+      <files mask="CMakePresets.json"/>
+      <files mask="flags.cmake"/>
+      <files mask="config.cmake"/>
+    </source>
+    <source path="../../../../devices/MCXE247" project_relative_path="./" type="workspace" toolchain="armgcc">
+      <files mask="all_lib_device.cmake"/>
+    </source>
+    <source path="." project_relative_path="source" type="other">
+      <files mask="FRDM-MCXE247.mex"/>
+    </source>
+    <source path="." project_relative_path="source" type="src">
+      <files mask="main.c"/>
+    </source>
+    <source path="." project_relative_path="board" type="c_include">
+      <files mask="board.h"/>
+      <files mask="clock_config.h"/>
+    </source>
+    <source path="." project_relative_path="board" type="src">
+      <files mask="board.c"/>
+      <files mask="clock_config.c"/>
+    </source>
+    <source path="iar" project_relative_path="MCXE247/iar" type="linker" toolchain="iar">
+      <files mask="MCXE247_flash.icf"/>
+    </source>
+    <source path="armgcc" project_relative_path="MCXE247/armgcc" type="linker" toolchain="armgcc">
+      <files mask="MCXE247_flash.ld"/>
+    </source>
+    <source path="mdk" project_relative_path="MCXE247/mdk" type="linker" toolchain="mdk">
+      <files mask="MCXE247_flash.scf"/>
+    </source>
+    <source path="." project_relative_path="board" type="src">
+      <files mask="pin_mux.c"/>
+      <files mask="hardware_init.c"/>
+      <files mask="peripherals.c"/>
+    </source>
+    <source path="." project_relative_path="board" type="c_include">
+      <files mask="pin_mux.h"/>
+      <files mask="app.h"/>
+      <files mask="peripherals.h"/>
+    </source>
+    <source path="." project_relative_path="source" type="c_include">
+      <files mask="ZephyrMap_Gen.h"/>
+    </source>
+    <source path="." project_relative_path="source" type="c_preinclude">
+      <files mask="mcux_config.h"/>
+    </source>
+    <source path="." project_relative_path="doc" type="doc">
+      <files mask="readme.md"/>
+    </source>
+    <source path="." project_relative_path="doc" type="doc">
+      <files mask="example_board_readme.md"/>
+    </source>
+    <source path="mongoose" project_relative_path="mongoose" type="src">
+      <files mask="mongoose.c"/>
+      <files mask="dashboard.c"/>
+      <files mask="file_data.c"/>
+    </source>
+    <source path="mongoose" project_relative_path="mongoose" type="c_include">
+      <files mask="mongoose.h"/>
+      <files mask="mongoose_config.h"/>
+    </source>
+  </example>
+</ksdk:examples>

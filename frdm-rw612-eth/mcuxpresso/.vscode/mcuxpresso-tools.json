@@ -1,0 +1,17 @@
+{
+  "version": "25.3",
+  "toolchainPath": "",
+  "linkedProjects": [],
+  "trustZoneType": "none",
+  "multicoreType": "none",
+  "projectType": "sdk-v2-freestanding",
+  "projectName": "frdm_rw612",
+  "sdk": {
+    "version": "",
+    "path": "",
+    "boardId": "frdmrw612",
+    "deviceId": "RW612",
+    "coreId": "cm33"
+  },
+  "activeBuildType": "flash_debug"
+}

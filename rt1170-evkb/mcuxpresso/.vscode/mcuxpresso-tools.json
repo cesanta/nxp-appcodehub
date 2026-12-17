@@ -1,0 +1,17 @@
+{
+  "version": "25.3",
+  "toolchainPath": "",
+  "linkedProjects": [],
+  "trustZoneType": "none",
+  "multicoreType": "none",
+  "projectType": "sdk-v2-freestanding",
+  "projectName": "mimxrt1170_evkb",
+  "sdk": {
+    "version": "",
+    "path": "",
+    "boardId": "evkbmimxrt1170",
+    "deviceId": "MIMXRT1176xxxxx",
+    "coreId": "cm7"
+  },
+  "activeBuildType": "flexspi_nor_debug"
+}

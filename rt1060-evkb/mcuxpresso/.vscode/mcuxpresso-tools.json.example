@@ -1,0 +1,19 @@
+{
+    "version":  "25.3",
+    "toolchainPath":  "${env:ARMGCC_DIR}",
+    "linkedProjects":  [
+
+                       ],
+    "trustZoneType":  "none",
+    "multicoreType":  "none",
+    "projectType":  "sdk-v2-freestanding",
+    "projectName":  "mimxrt1060_evkb",
+    "sdk":  {
+                "version":  "26.3.0",
+                "path":  "${env:RT1060_SDK_ROOT}",
+                "boardId":  "evkbmimxrt1060",
+                "deviceId":  "MIMXRT1062xxxxB",
+                "coreId":  "core0"
+            },
+    "activeBuildType":  "flexspi_nor_debug"
+}

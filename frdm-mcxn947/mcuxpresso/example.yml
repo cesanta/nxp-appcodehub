@@ -1,0 +1,13 @@
+﻿mongoose_dashboard:
+  boards:
+    frdmmcxn947@cm33_core0: []
+  contents:
+    document:
+      brief: Full Mongoose web dashboard with live metrics, graphs, settings and controls.
+      category: demo_apps
+      example_readme:
+      - readme.md
+      name: mongoose_dashboard${core_id_suffix_name}
+    meta_path: .
+    project-root-path: .
+  section-type: freestanding_application

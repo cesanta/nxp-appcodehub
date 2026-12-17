@@ -1,0 +1,13 @@
+mongoose_dashboard:
+  boards:
+    evkbmimxrt1170@cm7: []
+  contents:
+    document:
+      brief: Full Mongoose web dashboard with live metrics, graphs, settings and controls over Ethernet on CM7.
+      category: demo_apps
+      example_readme:
+      - readme.md
+      name: mongoose_dashboard${core_id_suffix_name}
+    meta_path: .
+    project-root-path: .
+  section-type: freestanding_application

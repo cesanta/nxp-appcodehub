@@ -1,0 +1,60 @@
+{
+    "version":  7,
+    "cmakeMinimumRequired":  {
+                                 "major":  3,
+                                 "minor":  27
+                             },
+    "configurePresets":  [
+                             {
+                                 "name":  "flash_debug",
+                                 "displayName":  "flash_debug",
+                                 "generator":  "Ninja",
+                                 "binaryDir":  "${sourceDir}/${presetName}",
+                                 "toolchainFile":  "$env{SdkRootDirPath}/mcuxsdk/cmake/toolchain/armgcc.cmake",
+                                 "inherits":  "flash_debug-env",
+                                 "cacheVariables":  {
+                                                        "CMAKE_BUILD_TYPE":  "flash_debug",
+                                                        "SdkRootDirPath":  "$env{SdkRootDirPath}/mcuxsdk",
+                                                        "CONFIG_TOOLCHAIN":  "armgcc",
+                                                        "CMAKE_RUNTIME_OUTPUT_DIRECTORY":  "${sourceDir}/${presetName}",
+                                                        "CMAKE_LIBRARY_OUTPUT_DIRECTORY":  "${sourceDir}/${presetName}",
+                                                        "CMAKE_ARCHIVE_OUTPUT_DIRECTORY":  "${sourceDir}/${presetName}",
+                                                        "WEST":  "TRUE",
+                                                        "board":  "frdmrw612"
+                                                    }
+                             },
+                             {
+                                 "name":  "flash_release",
+                                 "displayName":  "flash_release",
+                                 "generator":  "Ninja",
+                                 "binaryDir":  "${sourceDir}/${presetName}",
+                                 "toolchainFile":  "$env{SdkRootDirPath}/mcuxsdk/cmake/toolchain/armgcc.cmake",
+                                 "inherits":  "flash_release-env",
+                                 "cacheVariables":  {
+                                                        "CMAKE_BUILD_TYPE":  "flash_release",
+                                                        "SdkRootDirPath":  "$env{SdkRootDirPath}/mcuxsdk",
+                                                        "CONFIG_TOOLCHAIN":  "armgcc",
+                                                        "CMAKE_RUNTIME_OUTPUT_DIRECTORY":  "${sourceDir}/${presetName}",
+                                                        "CMAKE_LIBRARY_OUTPUT_DIRECTORY":  "${sourceDir}/${presetName}",
+                                                        "CMAKE_ARCHIVE_OUTPUT_DIRECTORY":  "${sourceDir}/${presetName}",
+                                                        "WEST":  "TRUE",
+                                                        "board":  "frdmrw612"
+                                                    }
+                             }
+                         ],
+    "buildPresets":  [
+                         {
+                             "name":  "flash_debug",
+                             "displayName":  "flash_debug",
+                             "configurePreset":  "flash_debug"
+                         },
+                         {
+                             "name":  "flash_release",
+                             "displayName":  "flash_release",
+                             "configurePreset":  "flash_release"
+                         }
+                     ],
+    "include":  [
+                    "mcux_include.json"
+                ]
+}

@@ -1,0 +1,4 @@
+mainmenu "Mongoose dashboard for FRDM-RW612"
+
+rsource "${SdkRootDirPath}/Kconfig.mcuxpresso"
+orsource "${board}/Kconfig.trace"

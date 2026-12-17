@@ -1,0 +1,18 @@
+{
+    "version":  "25.3",
+    "toolchainPath":  "${env:ARMGCC_DIR}",
+    "linkedProjects":  [
+
+                       ],
+    "trustZoneType":  "none",
+    "multicoreType":  "none",
+    "projectType":  "sdk-v2-freestanding",
+    "projectName":  "frdm_mcxn947",
+    "sdk":  {
+                "version":  "26.3.0",
+                "path":  "${env:MCXN947_SDK_ROOT}",
+                "boardId":  "frdmmcxn947",
+                "deviceId":  "MCXN947",
+                "coreId":  "cm33_core0"
+            }
+}

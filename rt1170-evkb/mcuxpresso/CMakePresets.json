@@ -1,0 +1,62 @@
+{
+    "version":  7,
+    "cmakeMinimumRequired":  {
+                                 "major":  3,
+                                 "minor":  27
+                             },
+    "configurePresets":  [
+                             {
+                                 "name":  "flexspi_nor_debug",
+                                 "displayName":  "flexspi_nor_debug",
+                                 "generator":  "Ninja",
+                                 "binaryDir":  "${sourceDir}/${presetName}",
+                                 "toolchainFile":  "$env{SdkRootDirPath}/mcuxsdk/cmake/toolchain/armgcc.cmake",
+                                 "inherits":  "flexspi_nor_debug-env",
+                                 "cacheVariables":  {
+                                                        "CMAKE_BUILD_TYPE":  "flexspi_nor_debug",
+                                                        "SdkRootDirPath":  "$env{SdkRootDirPath}/mcuxsdk",
+                                                        "CONFIG_TOOLCHAIN":  "armgcc",
+                                                        "CMAKE_RUNTIME_OUTPUT_DIRECTORY":  "${sourceDir}/${presetName}",
+                                                        "CMAKE_LIBRARY_OUTPUT_DIRECTORY":  "${sourceDir}/${presetName}",
+                                                        "CMAKE_ARCHIVE_OUTPUT_DIRECTORY":  "${sourceDir}/${presetName}",
+                                                        "WEST":  "TRUE",
+                                                        "board":  "evkbmimxrt1170",
+                                                        "core_id":  "cm7"
+                                                    }
+                             },
+                             {
+                                 "name":  "flexspi_nor_release",
+                                 "displayName":  "flexspi_nor_release",
+                                 "generator":  "Ninja",
+                                 "binaryDir":  "${sourceDir}/${presetName}",
+                                 "toolchainFile":  "$env{SdkRootDirPath}/mcuxsdk/cmake/toolchain/armgcc.cmake",
+                                 "inherits":  "flexspi_nor_release-env",
+                                 "cacheVariables":  {
+                                                        "CMAKE_BUILD_TYPE":  "flexspi_nor_release",
+                                                        "SdkRootDirPath":  "$env{SdkRootDirPath}/mcuxsdk",
+                                                        "CONFIG_TOOLCHAIN":  "armgcc",
+                                                        "CMAKE_RUNTIME_OUTPUT_DIRECTORY":  "${sourceDir}/${presetName}",
+                                                        "CMAKE_LIBRARY_OUTPUT_DIRECTORY":  "${sourceDir}/${presetName}",
+                                                        "CMAKE_ARCHIVE_OUTPUT_DIRECTORY":  "${sourceDir}/${presetName}",
+                                                        "WEST":  "TRUE",
+                                                        "board":  "evkbmimxrt1170",
+                                                        "core_id":  "cm7"
+                                                    }
+                             }
+                         ],
+    "buildPresets":  [
+                         {
+                             "name":  "flexspi_nor_debug",
+                             "displayName":  "flexspi_nor_debug",
+                             "configurePreset":  "flexspi_nor_debug"
+                         },
+                         {
+                             "name":  "flexspi_nor_release",
+                             "displayName":  "flexspi_nor_release",
+                             "configurePreset":  "flexspi_nor_release"
+                         }
+                     ],
+    "include":  [
+                    "mcux_include.json"
+                ]
+}

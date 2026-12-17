@@ -1,0 +1,13 @@
+mongoose_dashboard:
+  boards:
+    frdmrw612: []
+  contents:
+    document:
+      brief: Full Mongoose web dashboard with live metrics, graphs, settings and controls over Ethernet.
+      category: demo_apps
+      example_readme:
+      - readme.md
+      name: mongoose_dashboard
+    meta_path: .
+    project-root-path: .
+  section-type: freestanding_application

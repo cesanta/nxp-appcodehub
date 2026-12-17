@@ -1,0 +1,19 @@
+{
+    "version":  "25.3",
+    "toolchainPath":  "${env:ARMGCC_DIR}",
+    "linkedProjects":  [
+
+                       ],
+    "trustZoneType":  "none",
+    "multicoreType":  "none",
+    "projectType":  "sdk-v2-freestanding",
+    "projectName":  "frdm_rw612",
+    "sdk":  {
+                "version":  "26.3.0",
+                "path":  "${env:RW612_SDK_ROOT}",
+                "boardId":  "frdmrw612",
+                "deviceId":  "RW612",
+                "coreId":  "cm33"
+            },
+    "activeBuildType":  "flash_debug"
+}

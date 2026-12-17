@@ -1,0 +1,15 @@
+{
+  "version": "25.3",
+  "toolchainPath": "",
+  "linkedProjects": [],
+  "trustZoneType": "none",
+  "multicoreType": "none",
+  "projectType": "sdk-freestanding",
+  "sdk": {
+    "version": "",
+    "path": "",
+    "boardId": "frdmmcxe247",
+    "deviceId": "MCXE247",
+    "coreId": "core0_MCXE247"
+  }
+}

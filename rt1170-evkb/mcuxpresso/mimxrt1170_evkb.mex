@@ -8,6 +8,7 @@
          <core name="Cortex-M4F" id="cm4" description=""/>
          <core name="Cortex-M7F" id="cm7" description=""/>
       </cores>
+      <description></description>
    </common>
    <preferences>
       <validate_boot_init_only>true</validate_boot_init_only>
